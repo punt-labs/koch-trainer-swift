@@ -18,7 +18,6 @@
       "../koch-trainer-worktrees"
     ],
     "allow": [
-      "Bash(bash:*)",
       "Bash(cat:*)",
       "Bash(chmod +x:*)",
       "Bash(claude mcp:*)",
@@ -91,6 +90,7 @@
       "Write(.envrc)"
     ],
     "ask": [
+      "Bash(bash:*)",
       "Bash(git branch --force:*)",
       "Bash(git branch -D:*)",
       "Bash(git branch -f:*)",
