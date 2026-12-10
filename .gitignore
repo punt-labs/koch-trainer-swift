@@ -208,3 +208,6 @@ prfaq.out
 
 # LanceDB vector store (quarry index cruft)
 lancedb/
+
+# beads runtime state (punt-labs/beads)
+.beads/
