@@ -514,9 +514,9 @@ final class SendTrainingViewModelTests: XCTestCase {
         }
 
         // Record some responses
-        viewModel.recordResponse(expected: "K", wasCorrect: true, pattern: "-.-", decoded: "K")
-        viewModel.recordResponse(expected: "M", wasCorrect: true, pattern: "--", decoded: "M")
-        viewModel.recordResponse(expected: "R", wasCorrect: false, pattern: ".-", decoded: "A")
+        viewModel.recordResponse(expected: "K", wasCorrect: true)
+        viewModel.recordResponse(expected: "M", wasCorrect: true)
+        viewModel.recordResponse(expected: "R", wasCorrect: false)
 
         XCTAssertEqual(viewModel.accuracy, 2.0 / 3.0, accuracy: 0.001)
         XCTAssertEqual(viewModel.accuracyPercentage, 67)
@@ -559,7 +559,7 @@ final class SendTrainingViewModelTests: XCTestCase {
         }
 
         // With fewer than minimum attempts, should show attempts
-        viewModel.recordResponse(expected: "K", wasCorrect: true, pattern: "-.-", decoded: "K")
+        viewModel.recordResponse(expected: "K", wasCorrect: true)
 
         let progress = viewModel.proficiencyProgress
         XCTAssertTrue(progress.contains("attempts"))
@@ -599,7 +599,7 @@ final class SendTrainingViewModelTests: XCTestCase {
             viewModel.nextIntroCharacter()
         }
 
-        viewModel.recordResponse(expected: "K", wasCorrect: true, pattern: "-.-", decoded: "K")
+        viewModel.recordResponse(expected: "K", wasCorrect: true)
 
         XCTAssertEqual(viewModel.counter.attempts, 1)
         XCTAssertEqual(viewModel.counter.correct, 1)
@@ -613,7 +613,7 @@ final class SendTrainingViewModelTests: XCTestCase {
             viewModel.nextIntroCharacter()
         }
 
-        viewModel.recordResponse(expected: "K", wasCorrect: false, pattern: ".-", decoded: "A")
+        viewModel.recordResponse(expected: "K", wasCorrect: false)
 
         XCTAssertEqual(viewModel.counter.attempts, 1)
         XCTAssertEqual(viewModel.counter.correct, 0)
@@ -627,9 +627,9 @@ final class SendTrainingViewModelTests: XCTestCase {
             viewModel.nextIntroCharacter()
         }
 
-        viewModel.recordResponse(expected: "K", wasCorrect: true, pattern: "-.-", decoded: "K")
-        viewModel.recordResponse(expected: "K", wasCorrect: true, pattern: "-.-", decoded: "K")
-        viewModel.recordResponse(expected: "K", wasCorrect: false, pattern: "--", decoded: "M")
+        viewModel.recordResponse(expected: "K", wasCorrect: true)
+        viewModel.recordResponse(expected: "K", wasCorrect: true)
+        viewModel.recordResponse(expected: "K", wasCorrect: false)
 
         XCTAssertEqual(viewModel.characterStats["K"]?.sendAttempts, 3)
         XCTAssertEqual(viewModel.characterStats["K"]?.sendCorrect, 2)

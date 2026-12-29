@@ -27,7 +27,6 @@ final class EarTrainingViewModel: ObservableObject, CharacterIntroducing {
 
     struct Feedback: Equatable {
         let wasCorrect: Bool
-        let expectedCharacter: Character
         let expectedPattern: String
         let userPattern: String
     }
@@ -136,7 +135,6 @@ final class EarTrainingViewModel: ObservableObject, CharacterIntroducing {
 
     func configure(progressStore: ProgressStore, settingsStore: SettingsStore) {
         self.progressStore = progressStore
-        self.settingsStore = settingsStore
         currentLevel = progressStore.progress.earTrainingLevel
         audioEngine.setFrequency(settingsStore.settings.toneFrequency)
         audioEngine.setEffectiveSpeed(settingsStore.settings.effectiveSpeed)
@@ -331,7 +329,6 @@ final class EarTrainingViewModel: ObservableObject, CharacterIntroducing {
     private let audioEngine: AudioEngineProtocol
     private let announcer: AccessibilityAnnouncer
     private var progressStore: ProgressStore?
-    private var settingsStore: SettingsStore?
     private var sessionTimer: Timer?
     private var inputTimer: Timer?
     private var sessionStartTime: Date?
@@ -452,7 +449,6 @@ extension EarTrainingViewModel {
     ) {
         lastFeedback = Feedback(
             wasCorrect: wasCorrect,
-            expectedCharacter: expectedChar,
             expectedPattern: expectedPattern,
             userPattern: userPattern
         )
