@@ -65,7 +65,6 @@
 		6D9F252591FB2193CF59E786 /* VirtualStation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79C19546866846BD084D6E01 /* VirtualStation.swift */; };
 		718342D8BAA896E1D49AE80A /* VocabularyTrainingViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 695EF4BBFCDACBB7FAE88254 /* VocabularyTrainingViewModelTests.swift */; };
 		733495FEF6A1D701287020A1 /* ReceiveTrainingViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CEBAC59B51C9914A50C23DC /* ReceiveTrainingViewModel.swift */; };
-		75AEB04BC7BDEAA5639DA72F /* SilentAudioEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A878E88A26B9ACC5D382EC6 /* SilentAudioEngine.swift */; };
 		77492FA14CA23C6DA87CAAB8 /* EarTrainingViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CCBC6CC72486A7377AC2F93 /* EarTrainingViewModelTests.swift */; };
 		776164BB8259871C9A5CD840 /* AccessibilityID.swift in Sources */ = {isa = PBXBuildFile; fileRef = D327070D9D7F22F8A87FEDFE /* AccessibilityID.swift */; };
 		7955259369B40EEB0B631BB7 /* ReceiveTrainingViewModelInputTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3268C3EF73321AADA6C7CA54 /* ReceiveTrainingViewModelInputTests.swift */; };
@@ -204,7 +203,6 @@
 		52304BFA45E3AB138BDC3DD6 /* SendTrainingViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SendTrainingViewModelTests.swift; sourceTree = "<group>"; };
 		5430A3B6A50FFD7199054A14 /* SessionHistoryPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionHistoryPage.swift; sourceTree = "<group>"; };
 		5809AFCCFD6E36E491F1411E /* WhatsNewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhatsNewView.swift; sourceTree = "<group>"; };
-		5A878E88A26B9ACC5D382EC6 /* SilentAudioEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SilentAudioEngine.swift; sourceTree = "<group>"; };
 		5CCBC6CC72486A7377AC2F93 /* EarTrainingViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EarTrainingViewModelTests.swift; sourceTree = "<group>"; };
 		5F276096EB4A5A2B87158ADA /* StreakCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreakCalculator.swift; sourceTree = "<group>"; };
 		5FE4D55B8B829856B67D3A0F /* AppSettingsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettingsTests.swift; sourceTree = "<group>"; };
@@ -397,7 +395,6 @@
 			isa = PBXGroup;
 			children = (
 				30D3BC9CDB0373FF468DE1C4 /* MockRadioState.swift */,
-				5A878E88A26B9ACC5D382EC6 /* SilentAudioEngine.swift */,
 			);
 			path = Helpers;
 			sourceTree = "<group>";
@@ -931,7 +928,6 @@
 				BDF8F51A7CC2437A3BF80887 /* SessionCounterTests.swift in Sources */,
 				B4B344A5F10DB214363B9606 /* SessionResultTests.swift in Sources */,
 				A23391BC7CF60ECB5166F69C /* SettingsStoreTests.swift in Sources */,
-				75AEB04BC7BDEAA5639DA72F /* SilentAudioEngine.swift in Sources */,
 				7B8E681589D1D821EA4D2A32 /* StreakCalculatorTests.swift in Sources */,
 				AF22771ABDED2406C7AEEDD2 /* StudentProgressTests.swift in Sources */,
 				29F26F4BABB4F2C644CDCC48 /* ToneGeneratorTests.swift in Sources */,
