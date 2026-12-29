@@ -9,7 +9,6 @@ import os
 protocol AudioEngineProtocol {
     func playCharacter(_ char: Character) async
     func playGroup(_ group: String) async
-    func playGroup(_ group: String, onCharacterPlayed: ((Character, Int) -> Void)?) async
     func playDit() async
     func playDah() async
     func stop()
@@ -26,9 +25,6 @@ protocol AudioEngineProtocol {
 
     /// End the continuous audio session.
     func endSession()
-
-    /// Current radio mode.
-    var radioMode: RadioMode { get }
 
     // MARK: - Radio Control API (Z Specification Compliant)
 
@@ -81,11 +77,6 @@ final class MorseAudioEngine: AudioEngineProtocol, ObservableObject {
         let characterGap: TimeInterval
         let wordGap: TimeInterval
 
-    }
-
-    /// Current radio mode.
-    var radioMode: RadioMode {
-        toneGenerator.radioMode
     }
 
     func setFrequency(_ frequency: Double) {

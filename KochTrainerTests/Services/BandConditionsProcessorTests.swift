@@ -57,8 +57,8 @@ final class BandConditionsProcessorTests: XCTestCase {
         processor.noiseLevel = 0.8
 
         // Process some samples to build internal state
-        for i in 0 ..< 1000 {
-            _ = processor.processSample(0.5, at: i)
+        for _ in 0 ..< 1000 {
+            _ = processor.processSample(0.5)
         }
 
         processor.reset()
@@ -75,7 +75,7 @@ final class BandConditionsProcessorTests: XCTestCase {
         processor.isEnabled = false
         let inputSample: Float = 0.75
 
-        let output = processor.processSample(inputSample, at: 0)
+        let output = processor.processSample(inputSample)
 
         XCTAssertEqual(output, inputSample, accuracy: 0.0001)
     }
@@ -89,7 +89,7 @@ final class BandConditionsProcessorTests: XCTestCase {
         processor.fadingDepth = 0.5
         let inputSample: Float = 0.75
 
-        let output = processor.processSample(inputSample, at: 0)
+        let output = processor.processSample(inputSample)
 
         // Output should be different from input when processing is enabled
         // Note: due to random noise, we can't predict exact values
@@ -112,8 +112,8 @@ final class BandConditionsProcessorTests: XCTestCase {
 
         // Process samples covering a full fading cycle (0.2 seconds at 44100 Hz)
         var outputs: [Float] = []
-        for i in 0 ..< 8820 { // ~0.2 seconds at 44100 Hz
-            let output = processor.processSample(inputSample, at: i)
+        for _ in 0 ..< 8820 { // ~0.2 seconds at 44100 Hz
+            let output = processor.processSample(inputSample)
             outputs.append(output)
         }
 
@@ -148,9 +148,9 @@ final class BandConditionsProcessorTests: XCTestCase {
 
         // Process 2 seconds of audio at 44.1 kHz (2 * 44,100 = 88,200 samples)
         let totalSamples = 88200
-        for i in 0 ..< totalSamples {
-            outputs1.append(processor1.processSample(inputSample, at: i))
-            outputs2.append(processor2.processSample(inputSample, at: i))
+        for _ in 0 ..< totalSamples {
+            outputs1.append(processor1.processSample(inputSample))
+            outputs2.append(processor2.processSample(inputSample))
         }
 
         // Count samples where outputs differ significantly (> 1% difference)
@@ -173,8 +173,8 @@ final class BandConditionsProcessorTests: XCTestCase {
 
         // Process samples with fading disabled
         var outputs: [Float] = []
-        for i in 0 ..< 1000 {
-            let output = processor.processSample(inputSample, at: i)
+        for _ in 0 ..< 1000 {
+            let output = processor.processSample(inputSample)
             outputs.append(output)
         }
 
@@ -195,8 +195,8 @@ final class BandConditionsProcessorTests: XCTestCase {
         let inputSample: Float = 0.5
 
         var outputs: [Float] = []
-        for i in 0 ..< 100 {
-            let output = processor.processSample(inputSample, at: i)
+        for _ in 0 ..< 100 {
+            let output = processor.processSample(inputSample)
             outputs.append(output)
         }
 
@@ -213,8 +213,8 @@ final class BandConditionsProcessorTests: XCTestCase {
 
         let inputSample: Float = 0.5
 
-        for i in 0 ..< 100 {
-            let output = processor.processSample(inputSample, at: i)
+        for _ in 0 ..< 100 {
+            let output = processor.processSample(inputSample)
             XCTAssertEqual(output, inputSample, accuracy: 0.0001)
         }
     }
@@ -234,8 +234,8 @@ final class BandConditionsProcessorTests: XCTestCase {
         var outputs: [Float] = []
         let inputSample: Float = 0.0 // Use zero to isolate interference
 
-        for i in 0 ..< 500_000 {
-            let output = processor.processSample(inputSample, at: i)
+        for _ in 0 ..< 500_000 {
+            let output = processor.processSample(inputSample)
             outputs.append(output)
         }
 
@@ -255,8 +255,8 @@ final class BandConditionsProcessorTests: XCTestCase {
         processor.interferenceEnabled = true
         processor.interferenceLevel = 1.0
 
-        for i in 0 ..< 1000 {
-            let output = processor.processSample(0.9, at: i)
+        for _ in 0 ..< 1000 {
+            let output = processor.processSample(0.9)
             XCTAssertGreaterThanOrEqual(output, -1.0)
             XCTAssertLessThanOrEqual(output, 1.0)
         }
@@ -277,8 +277,8 @@ final class BandConditionsProcessorTests: XCTestCase {
         var outputs: [Float] = []
         let inputSample: Float = 0.5
 
-        for i in 0 ..< 44100 { // 1 second of audio
-            let output = processor.processSample(inputSample, at: i)
+        for _ in 0 ..< 44100 { // 1 second of audio
+            let output = processor.processSample(inputSample)
             outputs.append(output)
         }
 

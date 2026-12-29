@@ -4,7 +4,7 @@ import Foundation
 /// Simulates HF band conditions: noise (QRN), fading (QSB), and interference (QRM).
 ///
 /// Threading model:
-/// - `processSample(_:at:)` is called from the audio render thread at high frequency
+/// - `processSample(_:)` is called from the audio render thread at high frequency
 /// - `configure(from:)` must only be called when audio is not playing (during setup)
 /// - `reset()` is called automatically by ToneGenerator.stopTone()
 ///
@@ -80,7 +80,7 @@ final class BandConditionsProcessor: @unchecked Sendable {
 
     /// Process a single audio sample with band conditions.
     /// Returns the modified sample value.
-    func processSample(_ sample: Float, at sampleIndex: Int) -> Float {
+    func processSample(_ sample: Float) -> Float {
         guard isEnabled else { return sample }
 
         var output = sample
