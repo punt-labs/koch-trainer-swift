@@ -20,20 +20,12 @@ final class SessionHistoryPage: BasePage {
         element(id: "session-history-view")
     }
 
-    var emptyState: XCUIElement {
-        element(id: "session-history-empty")
-    }
-
     var nextPracticeSection: XCUIElement {
         element(id: "session-history-next-practice")
     }
 
     var maintenanceSection: XCUIElement {
         element(id: "session-history-maintenance")
-    }
-
-    var sessionsSection: XCUIElement {
-        element(id: "session-history-sessions")
     }
 
     var deleteInvalidButton: XCUIElement {
@@ -44,22 +36,6 @@ final class SessionHistoryPage: BasePage {
     var recalculateButton: XCUIElement {
         // May need scrolling in the list
         app.staticTexts["Recalculate Schedule from History"]
-    }
-
-    var invalidSessionCount: XCUIElement {
-        staticText(id: "session-history-invalid-count")
-    }
-
-    // MARK: - State Detection
-
-    /// Check if the empty state is displayed.
-    var isEmpty: Bool {
-        emptyState.exists
-    }
-
-    /// Check if sessions list is displayed.
-    var hasSessions: Bool {
-        sessionsSection.exists
     }
 
     // MARK: - Wait Helpers
@@ -115,16 +91,6 @@ final class SessionHistoryPage: BasePage {
         assertExists(id: "session-history-view", message: "Session History view should be displayed")
     }
 
-    /// Assert empty state is shown.
-    func assertEmpty() {
-        XCTAssertTrue(isEmpty, "Empty state should be displayed")
-    }
-
-    /// Assert sessions exist.
-    func assertHasSessions() {
-        XCTAssertTrue(hasSessions, "Sessions section should be displayed")
-    }
-
     /// Assert maintenance section is visible.
     func assertMaintenanceSectionVisible() {
         XCTAssertTrue(
@@ -146,5 +112,4 @@ final class SessionHistoryPage: BasePage {
             }
         }
     }
-
 }

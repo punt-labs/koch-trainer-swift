@@ -38,16 +38,8 @@ final class VocabularyTrainingPage: BasePage {
 
     // MARK: - Common Elements
 
-    var progressText: XCUIElement {
-        staticText(id: "vocab-training-progress")
-    }
-
     var scoreText: XCUIElement {
         staticText(id: "vocab-training-score")
-    }
-
-    var accuracyText: XCUIElement {
-        staticText(id: "vocab-training-accuracy")
     }
 
     // MARK: - Receive Mode Elements
@@ -56,27 +48,7 @@ final class VocabularyTrainingPage: BasePage {
         button(id: "vocab-training-replay-button")
     }
 
-    var listeningIndicator: XCUIElement {
-        element(id: "vocab-training-listening")
-    }
-
-    var waitingIndicator: XCUIElement {
-        element(id: "vocab-training-waiting")
-    }
-
-    var userInputDisplay: XCUIElement {
-        staticText(id: "vocab-training-user-input")
-    }
-
     // MARK: - Send Mode Elements
-
-    var targetWord: XCUIElement {
-        staticText(id: "vocab-training-target-word")
-    }
-
-    var patternProgress: XCUIElement {
-        element(id: "vocab-training-pattern-progress")
-    }
 
     var ditButton: XCUIElement {
         button(id: "vocab-training-dit-button")
@@ -84,24 +56,6 @@ final class VocabularyTrainingPage: BasePage {
 
     var dahButton: XCUIElement {
         button(id: "vocab-training-dah-button")
-    }
-
-    var keyboardHint: XCUIElement {
-        staticText(id: "vocab-training-keyboard-hint")
-    }
-
-    // MARK: - Feedback Elements
-
-    var feedbackView: XCUIElement {
-        element(id: "vocab-training-feedback")
-    }
-
-    var feedbackWord: XCUIElement {
-        staticText(id: "vocab-training-feedback-word")
-    }
-
-    var feedbackResult: XCUIElement {
-        staticText(id: "vocab-training-feedback-result")
     }
 
     // MARK: - Paused State Elements
@@ -122,10 +76,6 @@ final class VocabularyTrainingPage: BasePage {
         staticText(id: "vocab-training-paused-title")
     }
 
-    var pausedScore: XCUIElement {
-        staticText(id: "vocab-training-paused-score")
-    }
-
     // MARK: - Completed State Elements
 
     var completedTitle: XCUIElement {
@@ -138,10 +88,6 @@ final class VocabularyTrainingPage: BasePage {
 
     var doneButton: XCUIElement {
         button(id: "vocab-training-done-button")
-    }
-
-    var setName: XCUIElement {
-        staticText(id: "vocab-training-set-name")
     }
 
     // MARK: - State Detection
@@ -166,16 +112,6 @@ final class VocabularyTrainingPage: BasePage {
         completedView.exists || completedTitle.exists
     }
 
-    /// Check if waiting for user response (receive mode).
-    var isWaitingForResponse: Bool {
-        waitingIndicator.exists
-    }
-
-    /// Check if listening to playback.
-    var isListening: Bool {
-        listeningIndicator.exists
-    }
-
     // MARK: - Wait Helpers
 
     /// Wait for training to start.
@@ -196,13 +132,6 @@ final class VocabularyTrainingPage: BasePage {
     @discardableResult
     func waitForSendPhase(timeout: TimeInterval = 10) -> Self {
         _ = sendPhaseView.waitForExistence(timeout: timeout)
-        return self
-    }
-
-    /// Wait for waiting indicator (receive mode).
-    @discardableResult
-    func waitForWaiting(timeout: TimeInterval = 15) -> Self {
-        _ = waitingIndicator.waitForExistence(timeout: timeout)
         return self
     }
 
@@ -235,23 +164,6 @@ final class VocabularyTrainingPage: BasePage {
     func tapDah() -> Self {
         _ = dahButton.waitForExistence(timeout: 3)
         dahButton.tap()
-        return self
-    }
-
-    /// Input a Morse pattern using dit and dah buttons.
-    @discardableResult
-    func inputPattern(_ pattern: String) -> Self {
-        for char in pattern {
-            switch char {
-            case ".":
-                tapDit()
-            case "-":
-                tapDah()
-            default:
-                break
-            }
-            usleep(50000) // 50ms between inputs
-        }
         return self
     }
 
