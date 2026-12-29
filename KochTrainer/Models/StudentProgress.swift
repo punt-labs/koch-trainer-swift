@@ -74,10 +74,6 @@ struct StudentProgress: Codable, Equatable {
         max(receiveLevel, sendLevel)
     }
 
-    var unlockedCharacters: [Character] {
-        MorseCode.characters(forLevel: currentLevel)
-    }
-
     /// Overall accuracy across all attempts (both directions combined)
     var overallAccuracy: Double {
         let totalAttempts = characterStats.values.reduce(0) { $0 + $1.totalAttempts }
@@ -373,7 +369,7 @@ extension StudentProgress {
         if let existingSchedule = try container.decodeIfPresent(PracticeSchedule.self, forKey: .schedule) {
             schedule = existingSchedule
         } else {
-            schedule = Self.calculateInitialSchedule(from: sessionHistory, startDate: startDate)
+            schedule = Self.calculateInitialSchedule(from: sessionHistory)
         }
 
         // Migration: provide defaults for vocabulary fields if not present
@@ -409,7 +405,7 @@ extension StudentProgress {
     }
 
     /// Calculate initial schedule from existing session history (for migration)
-    static func calculateInitialSchedule(from sessionHistory: [SessionResult], startDate: Date) -> PracticeSchedule {
+    static func calculateInitialSchedule(from sessionHistory: [SessionResult]) -> PracticeSchedule {
         guard !sessionHistory.isEmpty else {
             return PracticeSchedule()
         }

@@ -174,7 +174,6 @@ enum AccessibilityID {
         static let callsignDisplay = "qso-callsign-display"
 
         // MorseQSOView (session)
-        static let sessionView = "qso-session-view"
         static let endButton = "qso-end-button"
         static let statusBar = "qso-status-bar"
         static let stationCallsign = "qso-station-callsign"
@@ -233,14 +232,12 @@ enum AccessibilityID {
     enum SessionHistory {
         static let view = "session-history-view"
         static let emptyState = "session-history-empty"
-        static let sessionList = "session-history-list"
         static let nextPracticeSection = "session-history-next-practice"
         static let maintenanceSection = "session-history-maintenance"
         static let sessionsSection = "session-history-sessions"
         static let deleteInvalidButton = "session-history-delete-invalid-button"
         static let recalculateButton = "session-history-recalculate-button"
         static let invalidSessionCount = "session-history-invalid-count"
-        static let sessionCount = "session-history-session-count"
     }
 
     // MARK: - What's New View
@@ -248,7 +245,6 @@ enum AccessibilityID {
     enum WhatsNew {
         static let view = "whats-new-view"
         static let versionLabel = "whats-new-version"
-        static let featureList = "whats-new-feature-list"
         static let changelogLink = "whats-new-changelog-link"
     }
 }
