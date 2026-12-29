@@ -1,30 +1,11 @@
 import Foundation
 import OSLog
 
-// MARK: - ProgressStoreProtocol
-
-/// Protocol for progress persistence.
-@MainActor
-protocol ProgressStoreProtocol: AnyObject {
-    var progress: StudentProgress { get set }
-    func load() -> StudentProgress
-    func save(_ progress: StudentProgress)
-    func resetProgress()
-
-    // Paused session management
-    var pausedReceiveSession: PausedSession? { get }
-    var pausedSendSession: PausedSession? { get }
-    var pausedEarTrainingSession: PausedSession? { get }
-    func savePausedSession(_ session: PausedSession)
-    func clearPausedSession(for sessionType: SessionType)
-    func pausedSession(for sessionType: SessionType) -> PausedSession?
-}
-
 // MARK: - ProgressStore
 
 /// Manages persistence of student progress to UserDefaults.
 @MainActor
-final class ProgressStore: ObservableObject, ProgressStoreProtocol {
+final class ProgressStore: ObservableObject {
 
     // MARK: Lifecycle
 
