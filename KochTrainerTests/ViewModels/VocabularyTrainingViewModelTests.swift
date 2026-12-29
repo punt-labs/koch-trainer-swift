@@ -202,7 +202,7 @@ final class VocabularyTrainingViewModelTests: XCTestCase {
         viewModel.startSession()
 
         // Simulate an answer
-        viewModel.recordResponse(expected: "CQ", wasCorrect: true, userAnswer: "CQ")
+        viewModel.recordResponse(expected: "CQ", wasCorrect: true)
 
         let correctBefore = viewModel.counter.correct
         let attemptsBefore = viewModel.counter.attempts
@@ -273,8 +273,8 @@ final class VocabularyTrainingViewModelTests: XCTestCase {
     func testRecordResponseUpdatesStats() {
         viewModel.startSession()
 
-        viewModel.recordResponse(expected: "CQ", wasCorrect: true, userAnswer: "CQ")
-        viewModel.recordResponse(expected: "DE", wasCorrect: false, userAnswer: "KE")
+        viewModel.recordResponse(expected: "CQ", wasCorrect: true)
+        viewModel.recordResponse(expected: "DE", wasCorrect: false)
 
         XCTAssertEqual(viewModel.counter.correct, 1)
         XCTAssertEqual(viewModel.counter.attempts, 2)
@@ -284,7 +284,7 @@ final class VocabularyTrainingViewModelTests: XCTestCase {
     func testRecordResponseUpdatesWordStats() {
         viewModel.startSession()
 
-        viewModel.recordResponse(expected: "CQ", wasCorrect: true, userAnswer: "CQ")
+        viewModel.recordResponse(expected: "CQ", wasCorrect: true)
 
         let stat = viewModel.wordStats["CQ"]
         XCTAssertNotNil(stat)
@@ -301,7 +301,7 @@ final class VocabularyTrainingViewModelTests: XCTestCase {
         sendVM.configure(progressStore: progressStore, settingsStore: settingsStore)
         sendVM.startSession()
 
-        sendVM.recordResponse(expected: "CQ", wasCorrect: true, userAnswer: "CQ")
+        sendVM.recordResponse(expected: "CQ", wasCorrect: true)
 
         let stat = sendVM.wordStats["CQ"]
         XCTAssertNotNil(stat)
@@ -317,9 +317,9 @@ final class VocabularyTrainingViewModelTests: XCTestCase {
     func testAccuracy() {
         viewModel.startSession()
 
-        viewModel.recordResponse(expected: "CQ", wasCorrect: true, userAnswer: "CQ")
-        viewModel.recordResponse(expected: "DE", wasCorrect: true, userAnswer: "DE")
-        viewModel.recordResponse(expected: "K", wasCorrect: false, userAnswer: "T")
+        viewModel.recordResponse(expected: "CQ", wasCorrect: true)
+        viewModel.recordResponse(expected: "DE", wasCorrect: true)
+        viewModel.recordResponse(expected: "K", wasCorrect: false)
 
         XCTAssertEqual(viewModel.accuracy, 2.0 / 3.0, accuracy: 0.001)
         XCTAssertEqual(viewModel.accuracyPercentage, 67)
@@ -330,7 +330,7 @@ final class VocabularyTrainingViewModelTests: XCTestCase {
 
         XCTAssertEqual(viewModel.progressText, "0/10 words")
 
-        viewModel.recordResponse(expected: "CQ", wasCorrect: true, userAnswer: "CQ")
+        viewModel.recordResponse(expected: "CQ", wasCorrect: true)
 
         XCTAssertEqual(viewModel.progressText, "1/10 words")
     }
@@ -652,8 +652,8 @@ final class VocabularyTrainingViewModelTests: XCTestCase {
         viewModel.startSession()
 
         // Simulate some responses
-        viewModel.recordResponse(expected: "CQ", wasCorrect: true, userAnswer: "CQ")
-        viewModel.recordResponse(expected: "DE", wasCorrect: false, userAnswer: "KE")
+        viewModel.recordResponse(expected: "CQ", wasCorrect: true)
+        viewModel.recordResponse(expected: "DE", wasCorrect: false)
 
         let snapshot = viewModel.createPausedSessionSnapshot()
 
@@ -726,7 +726,7 @@ final class VocabularyTrainingViewModelTests: XCTestCase {
         viewModel.startSession()
 
         // Make some progress
-        viewModel.recordResponse(expected: "CQ", wasCorrect: true, userAnswer: "CQ")
+        viewModel.recordResponse(expected: "CQ", wasCorrect: true)
 
         viewModel.pause()
 
@@ -740,7 +740,7 @@ final class VocabularyTrainingViewModelTests: XCTestCase {
     func testStartSessionClearsPausedSession() {
         // First, create and save a paused session
         viewModel.startSession()
-        viewModel.recordResponse(expected: "CQ", wasCorrect: true, userAnswer: "CQ")
+        viewModel.recordResponse(expected: "CQ", wasCorrect: true)
         viewModel.pause()
         XCTAssertNotNil(progressStore.pausedSession(for: .receive))
 
@@ -753,7 +753,7 @@ final class VocabularyTrainingViewModelTests: XCTestCase {
 
     func testEndSessionClearsPausedSession() {
         viewModel.startSession()
-        viewModel.recordResponse(expected: "CQ", wasCorrect: true, userAnswer: "CQ")
+        viewModel.recordResponse(expected: "CQ", wasCorrect: true)
         viewModel.pause()
         XCTAssertNotNil(progressStore.pausedSession(for: .receive))
 

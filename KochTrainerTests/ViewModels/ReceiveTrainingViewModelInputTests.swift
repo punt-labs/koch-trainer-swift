@@ -119,7 +119,7 @@ final class ReceiveTrainingViewModelInputTests: XCTestCase {
     func testRecordResponseUpdatesStats() {
         let char: Character = "K"
 
-        viewModel.recordResponse(expected: char, wasCorrect: true, userPressed: char)
+        viewModel.recordResponse(expected: char, wasCorrect: true)
 
         XCTAssertEqual(viewModel.counter.attempts, 1)
         XCTAssertEqual(viewModel.counter.correct, 1)
@@ -131,7 +131,7 @@ final class ReceiveTrainingViewModelInputTests: XCTestCase {
     func testRecordResponseIncorrectUpdatesStats() {
         let char: Character = "M"
 
-        viewModel.recordResponse(expected: char, wasCorrect: false, userPressed: "K")
+        viewModel.recordResponse(expected: char, wasCorrect: false)
 
         XCTAssertEqual(viewModel.counter.attempts, 1)
         XCTAssertEqual(viewModel.counter.correct, 0)
@@ -142,9 +142,9 @@ final class ReceiveTrainingViewModelInputTests: XCTestCase {
     func testRecordResponseAccumulatesStats() {
         let char: Character = "R"
 
-        viewModel.recordResponse(expected: char, wasCorrect: true, userPressed: char)
-        viewModel.recordResponse(expected: char, wasCorrect: true, userPressed: char)
-        viewModel.recordResponse(expected: char, wasCorrect: false, userPressed: "S")
+        viewModel.recordResponse(expected: char, wasCorrect: true)
+        viewModel.recordResponse(expected: char, wasCorrect: true)
+        viewModel.recordResponse(expected: char, wasCorrect: false)
 
         XCTAssertEqual(viewModel.counter.attempts, 3)
         XCTAssertEqual(viewModel.counter.correct, 2)
@@ -156,7 +156,7 @@ final class ReceiveTrainingViewModelInputTests: XCTestCase {
         let char: Character = "S"
         let before = Date()
 
-        viewModel.recordResponse(expected: char, wasCorrect: true, userPressed: char)
+        viewModel.recordResponse(expected: char, wasCorrect: true)
 
         let lastPracticed = viewModel.characterStats[char]?.lastPracticed
         XCTAssertNotNil(lastPracticed)
@@ -241,8 +241,8 @@ final class ReceiveTrainingViewModelInputTests: XCTestCase {
         }
 
         // Record some responses
-        viewModel.recordResponse(expected: "K", wasCorrect: true, userPressed: "K")
-        viewModel.recordResponse(expected: "M", wasCorrect: false, userPressed: "R")
+        viewModel.recordResponse(expected: "K", wasCorrect: true)
+        viewModel.recordResponse(expected: "M", wasCorrect: false)
 
         viewModel.endSession()
 
@@ -267,7 +267,7 @@ final class ReceiveTrainingViewModelInputTests: XCTestCase {
 
         // Even with perfect performance, custom sessions don't advance
         for _ in 0 ..< 20 {
-            vm.recordResponse(expected: "K", wasCorrect: true, userPressed: "K")
+            vm.recordResponse(expected: "K", wasCorrect: true)
         }
 
         vm.endSession()

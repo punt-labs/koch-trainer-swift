@@ -107,7 +107,6 @@ final class VocabularyTrainingViewModel: ObservableObject {
 
     func configure(progressStore: ProgressStore, settingsStore: SettingsStore) {
         self.progressStore = progressStore
-        self.settingsStore = settingsStore
         audioEngine.setFrequency(settingsStore.settings.toneFrequency)
         audioEngine.setEffectiveSpeed(settingsStore.settings.effectiveSpeed)
         audioEngine.configureBandConditions(from: settingsStore.settings)
@@ -243,7 +242,7 @@ final class VocabularyTrainingViewModel: ObservableObject {
         let normalizedAnswer = answer.uppercased().trimmingCharacters(in: .whitespaces)
         let isCorrect = normalizedAnswer == currentWord
 
-        recordResponse(expected: currentWord, wasCorrect: isCorrect, userAnswer: normalizedAnswer)
+        recordResponse(expected: currentWord, wasCorrect: isCorrect)
         showFeedbackAndContinue(wasCorrect: isCorrect, expected: currentWord, userAnswer: normalizedAnswer)
     }
 
@@ -296,7 +295,6 @@ final class VocabularyTrainingViewModel: ObservableObject {
     private let audioEngine: AudioEngineProtocol
     private let announcer: AccessibilityAnnouncer
     private var progressStore: ProgressStore?
-    private var settingsStore: SettingsStore?
 
     // MARK: - Internal State
 
@@ -345,7 +343,7 @@ final class VocabularyTrainingViewModel: ObservableObject {
 
         let isCorrect = userInput == currentWord
 
-        recordResponse(expected: currentWord, wasCorrect: isCorrect, userAnswer: userInput)
+        recordResponse(expected: currentWord, wasCorrect: isCorrect)
         showFeedbackAndContinue(wasCorrect: isCorrect, expected: currentWord, userAnswer: userInput)
     }
 
@@ -422,11 +420,11 @@ extension VocabularyTrainingViewModel {
         guard isWaitingForResponse else { return }
         responseTimer?.invalidate()
         isWaitingForResponse = false
-        recordResponse(expected: currentWord, wasCorrect: false, userAnswer: "")
+        recordResponse(expected: currentWord, wasCorrect: false)
         showFeedbackAndContinue(wasCorrect: false, expected: currentWord, userAnswer: "(timeout)")
     }
 
-    func recordResponse(expected: String, wasCorrect: Bool, userAnswer: String) {
+    func recordResponse(expected: String, wasCorrect: Bool) {
         counter.recordAttempt(wasCorrect: wasCorrect)
 
         var stat = wordStats[expected] ?? WordStat()

@@ -131,7 +131,6 @@ final class SendTrainingViewModel: ObservableObject, CharacterIntroducing {
 
     func configure(progressStore: ProgressStore, settingsStore: SettingsStore) {
         self.progressStore = progressStore
-        self.settingsStore = settingsStore
         currentLevel = progressStore.progress.sendLevel
         audioEngine.setFrequency(settingsStore.settings.toneFrequency)
         audioEngine.setEffectiveSpeed(settingsStore.settings.effectiveSpeed)
@@ -143,7 +142,6 @@ final class SendTrainingViewModel: ObservableObject, CharacterIntroducing {
     /// Configure for custom practice with specific characters (no level advancement)
     func configure(progressStore: ProgressStore, settingsStore: SettingsStore, customCharacters: [Character]) {
         self.progressStore = progressStore
-        self.settingsStore = settingsStore
         self.customCharacters = customCharacters
         currentLevel = progressStore.progress.sendLevel
         audioEngine.setFrequency(settingsStore.settings.toneFrequency)
@@ -352,14 +350,12 @@ final class SendTrainingViewModel: ObservableObject, CharacterIntroducing {
     func inputDit() {
         guard isPlaying, isWaitingForInput else { return }
         currentPattern += "."
-        lastInputTime = Date()
         playDit()
     }
 
     func inputDah() {
         guard isPlaying, isWaitingForInput else { return }
         currentPattern += "-"
-        lastInputTime = Date()
         playDah()
     }
 
@@ -368,12 +364,10 @@ final class SendTrainingViewModel: ObservableObject, CharacterIntroducing {
     private let audioEngine: AudioEngineProtocol
     private let announcer: AccessibilityAnnouncer
     private var progressStore: ProgressStore?
-    private var settingsStore: SettingsStore?
     private var sessionTimer: Timer?
     private var inputTimer: Timer?
     private var sessionStartTime: Date?
     private var currentLevel: Int = 1
-    private var lastInputTime: Date?
 
     private func showIntroCharacter(at index: Int) {
         guard index < introCharacters.count else {
@@ -458,7 +452,7 @@ extension SendTrainingViewModel {
         let decodedChar = currentPattern.isEmpty ? nil : MorseCode.character(for: currentPattern)
         let isCorrect = !currentPattern.isEmpty && decodedChar == targetCharacter
         let displayPattern = currentPattern.isEmpty ? "(no response)" : currentPattern
-        recordResponse(expected: targetCharacter, wasCorrect: isCorrect, pattern: displayPattern, decoded: decodedChar)
+        recordResponse(expected: targetCharacter, wasCorrect: isCorrect)
         showFeedbackAndContinue(
             wasCorrect: isCorrect,
             expected: targetCharacter,
@@ -467,7 +461,7 @@ extension SendTrainingViewModel {
         )
     }
 
-    func recordResponse(expected: Character, wasCorrect: Bool, pattern: String, decoded: Character?) {
+    func recordResponse(expected: Character, wasCorrect: Bool) {
         counter.recordAttempt(wasCorrect: wasCorrect)
 
         var stat = characterStats[expected] ?? CharacterStat()

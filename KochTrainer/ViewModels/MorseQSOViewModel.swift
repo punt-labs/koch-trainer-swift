@@ -149,7 +149,6 @@ final class MorseQSOViewModel: ObservableObject {
     }
 
     func configure(settingsStore: SettingsStore, progressStore: ProgressStore? = nil) {
-        self.settingsStore = settingsStore
         self.progressStore = progressStore
         engine.configureAudio(
             frequency: settingsStore.settings.toneFrequency,
@@ -267,7 +266,6 @@ final class MorseQSOViewModel: ObservableObject {
 
     private let engine: QSOEngine
     private let audioEngine: AudioEngineProtocol
-    private var settingsStore: SettingsStore?
     private var progressStore: ProgressStore?
     private var sessionStartTime: Date?
     private var currentBlockStartTime: Date?

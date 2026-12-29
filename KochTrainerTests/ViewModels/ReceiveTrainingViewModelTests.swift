@@ -157,9 +157,9 @@ final class ReceiveTrainingViewModelTests: XCTestCase {
     }
 
     func testAccuracyPercentageWithAttempts() {
-        viewModel.recordResponse(expected: "K", wasCorrect: true, userPressed: "K")
-        viewModel.recordResponse(expected: "M", wasCorrect: true, userPressed: "M")
-        viewModel.recordResponse(expected: "R", wasCorrect: false, userPressed: "S")
+        viewModel.recordResponse(expected: "K", wasCorrect: true)
+        viewModel.recordResponse(expected: "M", wasCorrect: true)
+        viewModel.recordResponse(expected: "R", wasCorrect: false)
 
         // 2/3 = 66.67% rounded to 67%
         XCTAssertEqual(viewModel.accuracyPercentage, 67)
@@ -170,8 +170,8 @@ final class ReceiveTrainingViewModelTests: XCTestCase {
     }
 
     func testAccuracyDoubleWithAttempts() {
-        viewModel.recordResponse(expected: "K", wasCorrect: true, userPressed: "K")
-        viewModel.recordResponse(expected: "M", wasCorrect: false, userPressed: "R")
+        viewModel.recordResponse(expected: "K", wasCorrect: true)
+        viewModel.recordResponse(expected: "M", wasCorrect: false)
 
         XCTAssertEqual(viewModel.accuracy, 0.5, accuracy: 0.001)
     }
@@ -227,7 +227,7 @@ final class ReceiveTrainingViewModelTests: XCTestCase {
     }
 
     func testProficiencyProgressNotEnoughAttempts() {
-        viewModel.recordResponse(expected: "K", wasCorrect: true, userPressed: "K")
+        viewModel.recordResponse(expected: "K", wasCorrect: true)
 
         let progress = viewModel.proficiencyProgress
         XCTAssertTrue(progress.contains("attempts"))
@@ -237,7 +237,7 @@ final class ReceiveTrainingViewModelTests: XCTestCase {
     func testProficiencyProgressWithEnoughAttempts() {
         // Record enough attempts to pass minimum
         for _ in 0 ..< viewModel.minimumAttemptsForProficiency {
-            viewModel.recordResponse(expected: "K", wasCorrect: true, userPressed: "K")
+            viewModel.recordResponse(expected: "K", wasCorrect: true)
         }
 
         let progress = viewModel.proficiencyProgress
@@ -520,8 +520,8 @@ final class ReceiveTrainingViewModelTests: XCTestCase {
         }
 
         // Simulate some responses
-        viewModel.recordResponse(expected: "K", wasCorrect: true, userPressed: "K")
-        viewModel.recordResponse(expected: "M", wasCorrect: false, userPressed: "R")
+        viewModel.recordResponse(expected: "K", wasCorrect: true)
+        viewModel.recordResponse(expected: "M", wasCorrect: false)
 
         let snapshot = viewModel.createPausedSessionSnapshot()
 
