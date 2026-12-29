@@ -460,7 +460,7 @@ final class StudentProgressTests: XCTestCase {
     // MARK: - Calculate Initial Schedule Tests
 
     func testCalculateInitialScheduleReturnsDefaultForEmptyHistory() {
-        let schedule = StudentProgress.calculateInitialSchedule(from: [], startDate: Date())
+        let schedule = StudentProgress.calculateInitialSchedule(from: [])
 
         XCTAssertEqual(schedule.receiveInterval, 1.0)
         XCTAssertEqual(schedule.sendInterval, 1.0)
@@ -492,7 +492,7 @@ final class StudentProgressTests: XCTestCase {
             )
         ]
 
-        let schedule = StudentProgress.calculateInitialSchedule(from: sessions, startDate: yesterday)
+        let schedule = StudentProgress.calculateInitialSchedule(from: sessions)
 
         // Two consecutive days should give streak of 2
         XCTAssertEqual(schedule.currentStreak, 2)

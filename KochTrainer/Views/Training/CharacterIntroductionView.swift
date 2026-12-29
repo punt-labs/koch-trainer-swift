@@ -5,7 +5,6 @@ import SwiftUI
 /// Protocol for view models that support character introduction
 @MainActor
 protocol CharacterIntroducing: ObservableObject {
-    var introCharacters: [Character] { get }
     var currentIntroCharacter: Character? { get }
     var introProgress: String { get }
     var isLastIntroCharacter: Bool { get }
