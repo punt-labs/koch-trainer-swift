@@ -13,8 +13,6 @@ final class VocabularyMockAudioEngine: AudioEngineProtocol {
     var playGroupCalls: [String] = []
     var stopCalled = false
     var endSessionCalled = false
-    var frequencySet: Double?
-    var effectiveSpeedSet: Int?
 
     var radioMode: RadioMode {
         radioState.mode
@@ -32,13 +30,9 @@ final class VocabularyMockAudioEngine: AudioEngineProtocol {
         stopCalled = true
     }
 
-    func setFrequency(_ frequency: Double) {
-        frequencySet = frequency
-    }
+    func setFrequency(_: Double) {}
 
-    func setEffectiveSpeed(_ wpm: Int) {
-        effectiveSpeedSet = wpm
-    }
+    func setEffectiveSpeed(_: Int) {}
 
     func configureBandConditions(from settings: AppSettings) {}
 

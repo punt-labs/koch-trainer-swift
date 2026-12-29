@@ -2,7 +2,6 @@ import Foundation
 
 /// A silent implementation of AudioEngineProtocol for UI testing.
 /// All methods return immediately without playing audio.
-/// Named UITestAudioEngine to distinguish from the test helper SilentAudioEngine.
 @MainActor
 final class UITestAudioEngine: AudioEngineProtocol, ObservableObject {
 
