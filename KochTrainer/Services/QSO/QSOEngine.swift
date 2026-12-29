@@ -194,39 +194,3 @@ final class QSOEngine: ObservableObject {
     }
 
 }
-
-// MARK: - QSOResult
-
-/// Summary of a completed QSO
-struct QSOResult {
-
-    // MARK: Lifecycle
-
-    init(from state: QSOState) {
-        style = state.style
-        myCallsign = state.myCallsign
-        theirCallsign = state.theirCallsign
-        theirName = state.theirName
-        theirQTH = state.theirQTH
-        duration = state.duration
-        exchangeCount = state.exchangeCount
-        transcript = state.transcript
-    }
-
-    // MARK: Internal
-
-    let style: QSOStyle
-    let myCallsign: String
-    let theirCallsign: String
-    let theirName: String
-    let theirQTH: String
-    let duration: TimeInterval
-    let exchangeCount: Int
-    let transcript: [QSOMessage]
-
-    var formattedDuration: String {
-        let minutes = Int(duration) / 60
-        let seconds = Int(duration) % 60
-        return String(format: "%d:%02d", minutes, seconds)
-    }
-}

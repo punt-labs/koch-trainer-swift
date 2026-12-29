@@ -8,10 +8,6 @@ final class UITestAudioEngine: AudioEngineProtocol, ObservableObject {
 
     // MARK: Internal
 
-    var radioMode: RadioMode {
-        storedRadioMode
-    }
-
     // MARK: - AudioEngineProtocol
 
     func playCharacter(_ char: Character) async {
@@ -20,13 +16,6 @@ final class UITestAudioEngine: AudioEngineProtocol, ObservableObject {
 
     func playGroup(_ group: String) async {
         // Silent - no-op
-    }
-
-    func playGroup(_ group: String, onCharacterPlayed: ((Character, Int) -> Void)?) async {
-        // Call the callback for each character if provided (for progress tracking)
-        for (index, char) in group.enumerated() {
-            onCharacterPlayed?(char, index)
-        }
     }
 
     func playDit() async {

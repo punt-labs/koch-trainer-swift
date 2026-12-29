@@ -150,7 +150,7 @@ final class NotificationManager: ObservableObject {
 
         if let receiveDate = schedule.receiveNextDate {
             let adjusted = adjustForQuietHours(receiveDate, settings: settings)
-            if shouldSchedule(at: adjusted, existingTimes: scheduledTimes, settings: settings) {
+            if shouldSchedule(at: adjusted, existingTimes: scheduledTimes) {
                 schedulePracticeNotification(
                     id: NotificationID.practiceReceive,
                     date: adjusted,
@@ -163,7 +163,7 @@ final class NotificationManager: ObservableObject {
 
         if let sendDate = schedule.sendNextDate {
             let adjusted = adjustForQuietHours(sendDate, settings: settings)
-            if shouldSchedule(at: adjusted, existingTimes: scheduledTimes, settings: settings) {
+            if shouldSchedule(at: adjusted, existingTimes: scheduledTimes) {
                 schedulePracticeNotification(
                     id: NotificationID.practiceSend,
                     date: adjusted,
@@ -189,7 +189,7 @@ final class NotificationManager: ObservableObject {
             targetDate = tomorrowAt(hour: 20)
         }
         let adjusted = adjustForQuietHours(targetDate, settings: settings)
-        if shouldSchedule(at: adjusted, existingTimes: scheduledTimes, settings: settings) {
+        if shouldSchedule(at: adjusted, existingTimes: scheduledTimes) {
             scheduleStreakReminder(date: adjusted, streak: schedule.currentStreak)
             scheduledTimes.append(adjusted)
         }
@@ -204,7 +204,7 @@ final class NotificationManager: ObservableObject {
 
         for (level, reviewDate) in schedule.levelReviewDates {
             let adjusted = adjustForQuietHours(reviewDate, settings: settings)
-            if shouldSchedule(at: adjusted, existingTimes: scheduledTimes, settings: settings) {
+            if shouldSchedule(at: adjusted, existingTimes: scheduledTimes) {
                 scheduleLevelReviewNotification(level: level, date: adjusted)
                 scheduledTimes.append(adjusted)
             }
@@ -225,7 +225,7 @@ final class NotificationManager: ObservableObject {
             tomorrowAt(hour: settings.preferredReminderHour, minute: settings.preferredReminderMinute),
             settings: settings
         )
-        if shouldSchedule(at: adjusted, existingTimes: scheduledTimes, settings: settings) {
+        if shouldSchedule(at: adjusted, existingTimes: scheduledTimes) {
             scheduleWelcomeBackNotification(date: adjusted)
         }
     }
@@ -302,7 +302,7 @@ final class NotificationManager: ObservableObject {
 
     // MARK: - Anti-Nag Policy Helpers
 
-    private func shouldSchedule(at date: Date, existingTimes: [Date], settings: NotificationSettings) -> Bool {
+    private func shouldSchedule(at date: Date, existingTimes: [Date]) -> Bool {
         // Check if date is in the past
         guard date > Date() else { return false }
 

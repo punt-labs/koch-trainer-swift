@@ -16,20 +16,9 @@ final class QSOEnginePhaseTests: XCTestCase {
         var stopCalled = false
         var bandConditionsConfigured = false
 
-        var radioMode: RadioMode {
-            radioState.mode
-        }
-
         func playCharacter(_: Character) async {}
         func playGroup(_ group: String) async {
             playedGroups.append(group)
-        }
-
-        func playGroup(_ group: String, onCharacterPlayed: ((Character, Int) -> Void)?) async {
-            playedGroups.append(group)
-            for (index, char) in group.enumerated() {
-                onCharacterPlayed?(char, index)
-            }
         }
 
         func playDit() async {}

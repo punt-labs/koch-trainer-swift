@@ -171,7 +171,7 @@ final class ToneGenerator: @unchecked Sendable {
     /// Per-callback-invariant inputs for continuous-audio rendering.
     ///
     /// Captured once at the start of each `AVAudioSourceNode` callback and passed
-    /// to `renderContinuousSample(_:phase:frame:)` so the per-sample helper stays
+    /// to `renderContinuousSample(_:phase:)` so the per-sample helper stays
     /// under the parameter-count limit. Only `phase` varies within the loop.
     private struct ContinuousRenderContext {
         let mode: RadioMode
@@ -342,7 +342,7 @@ final class ToneGenerator: @unchecked Sendable {
                 value *= 0.5
 
                 // Apply band conditions processing (QRN, QSB, QRM)
-                value = processor.processSample(value, at: frame)
+                value = processor.processSample(value)
 
                 // Clamp to prevent distortion
                 value = max(-1.0, min(1.0, value))
@@ -367,8 +367,7 @@ final class ToneGenerator: @unchecked Sendable {
     /// - Returns: the clamped sample value for this frame.
     private func renderContinuousSample(
         _ context: ContinuousRenderContext,
-        phase: inout Double,
-        frame: Int
+        phase: inout Double
     ) -> Float {
         var value: Float
 
@@ -392,7 +391,7 @@ final class ToneGenerator: @unchecked Sendable {
                 value = 0.0
             }
             // Apply band conditions (noise, fading, interference)
-            value = context.processor.processSample(value, at: frame)
+            value = context.processor.processSample(value)
 
         case .transmitting:
             // Radio transmitting: sidetone only (no band conditions)
@@ -443,7 +442,7 @@ final class ToneGenerator: @unchecked Sendable {
 
             let ablPointer = UnsafeMutableAudioBufferListPointer(audioBufferList)
             for frame in 0 ..< Int(frameCount) {
-                let value = renderContinuousSample(context, phase: &phase, frame: frame)
+                let value = renderContinuousSample(context, phase: &phase)
 
                 for buffer in ablPointer {
                     let buf = buffer.mData?.assumingMemoryBound(to: Float.self)
