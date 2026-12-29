@@ -20,10 +20,6 @@ class TrainingPage: BasePage {
         element(id: "training-intro-view")
     }
 
-    var introProgress: XCUIElement {
-        staticText(id: "training-intro-progress")
-    }
-
     var introCharacter: XCUIElement {
         staticText(id: "training-intro-character")
     }
@@ -50,28 +46,8 @@ class TrainingPage: BasePage {
         element(id: "training-phase-view")
     }
 
-    var proficiencyProgress: XCUIElement {
-        staticText(id: "training-proficiency-progress")
-    }
-
-    var characterDisplay: XCUIElement {
-        staticText(id: "training-character-display")
-    }
-
-    var feedbackMessage: XCUIElement {
-        staticText(id: "training-feedback-message")
-    }
-
-    var progressBar: XCUIElement {
-        element(id: "training-progress-bar")
-    }
-
     var scoreDisplay: XCUIElement {
         staticText(id: "training-score-display")
-    }
-
-    var accuracyDisplay: XCUIElement {
-        staticText(id: "training-accuracy-display")
     }
 
     var pauseButton: XCUIElement {
@@ -88,34 +64,10 @@ class TrainingPage: BasePage {
         button(id: "training-resume-button")
     }
 
-    var endSessionButton: XCUIElement {
-        button(id: "training-end-session-button")
-    }
-
     // MARK: - Completed Phase Elements
 
     var completedView: XCUIElement {
         element(id: "training-completed-view")
-    }
-
-    var levelUpTitle: XCUIElement {
-        staticText(id: "training-level-up-title")
-    }
-
-    var sessionCompleteTitle: XCUIElement {
-        staticText(id: "training-session-complete-title")
-    }
-
-    var newCharacterDisplay: XCUIElement {
-        staticText(id: "training-new-character-display")
-    }
-
-    var finalScore: XCUIElement {
-        staticText(id: "training-final-score")
-    }
-
-    var finalAccuracy: XCUIElement {
-        staticText(id: "training-final-accuracy")
     }
 
     var continueButton: XCUIElement {
@@ -138,10 +90,6 @@ class TrainingPage: BasePage {
 
     var feedbackIncorrect: XCUIElement {
         element(id: "training-feedback-incorrect")
-    }
-
-    var feedbackTimeout: XCUIElement {
-        element(id: "training-feedback-timeout")
     }
 
     // MARK: - Phase Detection
@@ -181,20 +129,6 @@ class TrainingPage: BasePage {
     @discardableResult
     func tapPlaySound() -> Self {
         tapButton(id: "training-play-sound-button")
-        return self
-    }
-
-    /// Tap Next Character button.
-    @discardableResult
-    func tapNextCharacter() -> Self {
-        tapButton(id: "training-next-character-button")
-        return self
-    }
-
-    /// Tap Start Training button (appears on last intro character).
-    @discardableResult
-    func tapStartTraining() -> Self {
-        tapButton(id: "training-start-button")
         return self
     }
 
@@ -255,27 +189,6 @@ class TrainingPage: BasePage {
 
     // MARK: - Completed Phase Actions
 
-    /// Wait for completed phase to appear.
-    @discardableResult
-    func waitForCompleted(timeout: TimeInterval = 10) -> Self {
-        _ = completedView.waitForExistence(timeout: timeout)
-        return self
-    }
-
-    /// Tap Continue button after level up.
-    @discardableResult
-    func tapContinue() -> Self {
-        tapButton(id: "training-continue-button")
-        return self
-    }
-
-    /// Tap Try Again button.
-    @discardableResult
-    func tapTryAgain() -> Self {
-        tapButton(id: "training-try-again-button")
-        return self
-    }
-
     /// Tap Done button to return to home.
     @discardableResult
     func tapDone() -> LearnPage {
@@ -298,10 +211,5 @@ class TrainingPage: BasePage {
     /// Assert session is paused.
     func assertPaused() {
         XCTAssertTrue(isPaused, "Session should be paused")
-    }
-
-    /// Assert session is completed.
-    func assertCompleted() {
-        XCTAssertTrue(isCompleted, "Session should be completed")
     }
 }

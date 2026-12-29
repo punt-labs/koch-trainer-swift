@@ -102,15 +102,4 @@ final class VocabPage: BasePage {
     func assertDisplayed() {
         assertExists(id: "vocab-view", message: "Vocab view should be displayed")
     }
-
-    /// Assert vocabulary set buttons exist.
-    func assertVocabularyButtonsExist() {
-        XCTAssertTrue(
-            commonWordsReceiveButton.waitForExistence(timeout: 3),
-            "Common Words Receive button should exist"
-        )
-        XCTAssertTrue(commonWordsSendButton.exists, "Common Words Send button should exist")
-        XCTAssertTrue(callsignReceiveButton.exists, "Callsign Receive button should exist")
-        XCTAssertTrue(callsignSendButton.exists, "Callsign Send button should exist")
-    }
 }

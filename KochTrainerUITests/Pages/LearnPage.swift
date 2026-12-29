@@ -20,10 +20,6 @@ final class LearnPage: BasePage {
         element(id: "learn-view")
     }
 
-    var streakCard: XCUIElement {
-        element(id: "learn-streak-card")
-    }
-
     var earTrainingButton: XCUIElement {
         button(id: "learn-ear-training-start-button")
     }
@@ -34,18 +30,6 @@ final class LearnPage: BasePage {
 
     var sendTrainingButton: XCUIElement {
         button(id: "learn-send-training-start-button")
-    }
-
-    var earTrainingLevel: XCUIElement {
-        staticText(id: "learn-ear-training-level")
-    }
-
-    var receiveLevel: XCUIElement {
-        staticText(id: "learn-receive-level")
-    }
-
-    var sendLevel: XCUIElement {
-        staticText(id: "learn-send-level")
     }
 
     // MARK: - Wait Helpers
@@ -88,12 +72,5 @@ final class LearnPage: BasePage {
     /// Assert Learn page is displayed.
     func assertDisplayed() {
         assertExists(id: "learn-view", message: "Learn view should be displayed")
-    }
-
-    /// Assert all training buttons are visible.
-    func assertTrainingButtonsVisible() {
-        XCTAssertTrue(earTrainingButton.exists, "Ear training button should exist")
-        XCTAssertTrue(receiveTrainingButton.exists, "Receive training button should exist")
-        XCTAssertTrue(sendTrainingButton.exists, "Send training button should exist")
     }
 }

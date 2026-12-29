@@ -25,18 +25,6 @@ final class SettingsPage: BasePage {
         app.staticTexts["Session History"]
     }
 
-    var whatsNewLink: XCUIElement {
-        element(id: "settings-whats-new-link")
-    }
-
-    var acknowledgementsLink: XCUIElement {
-        element(id: "settings-acknowledgements-link")
-    }
-
-    var resetProgressButton: XCUIElement {
-        element(id: "settings-reset-progress-button")
-    }
-
     // MARK: - Wait Helpers
 
     /// Wait for Settings page to load.
@@ -65,24 +53,6 @@ final class SettingsPage: BasePage {
         XCTAssertTrue(link.waitForExistence(timeout: 5), "Session History link should exist")
         link.tap()
         return SessionHistoryPage(app: app)
-    }
-
-    /// Navigate to What's New.
-    @discardableResult
-    func goToWhatsNew() -> Self {
-        let link = whatsNewLink
-        XCTAssertTrue(link.waitForExistence(timeout: 5), "What's New link should exist")
-        link.tap()
-        return self
-    }
-
-    /// Navigate to Acknowledgements.
-    @discardableResult
-    func goToAcknowledgements() -> Self {
-        let link = acknowledgementsLink
-        XCTAssertTrue(link.waitForExistence(timeout: 5), "Acknowledgements link should exist")
-        link.tap()
-        return self
     }
 
     // MARK: - Assertions

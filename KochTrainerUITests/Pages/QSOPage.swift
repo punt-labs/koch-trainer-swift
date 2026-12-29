@@ -20,10 +20,6 @@ final class QSOPage: BasePage {
         element(id: "qso-view")
     }
 
-    var startModePicker: XCUIElement {
-        element(id: "qso-start-mode-picker")
-    }
-
     var startButton: XCUIElement {
         button(id: "qso-start-button")
     }
@@ -63,22 +59,10 @@ final class QSOPage: BasePage {
         selectStyle("firstContact")
     }
 
-    /// Select Signal Report style (intermediate).
-    @discardableResult
-    func selectSignalReport() -> Self {
-        selectStyle("signalReport")
-    }
-
     /// Select Contest style (advanced).
     @discardableResult
     func selectContest() -> Self {
         selectStyle("contest")
-    }
-
-    /// Select Rag Chew style (expert).
-    @discardableResult
-    func selectRagChew() -> Self {
-        selectStyle("ragChew")
     }
 
     // MARK: - Navigation Actions
