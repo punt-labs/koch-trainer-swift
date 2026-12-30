@@ -377,7 +377,34 @@ The Swift specialists are the working core for this repo. Within each row, the w
 
 The full org roster is available via `ethos identity list`. `csl`/`srn` are the only Swift specialists in the org — engage `bwk`/`rsc` (Go) only for cross-language correctness review when the question is genuinely about concurrency or data-structure semantics rather than Swift idiom.
 
-Use the `standard` pipeline for features (design → implement → test → review → document). Use the `formal` pipeline when the change affects state types covered by `docs/koch_trainer.tex`. Use `coe` when investigating a recurring failure (audio dropouts, streak regressions, notification storms).
+Start each unit of work from a pipeline: the ethos `pipeline` MCP tool first, `ethos pipeline start` as the fallback.
+
+- **Features:** use `build` (open → implement → review → fix → demo → pr → land). When the design is undecided, run `design` first.
+- **State types covered by `docs/koch_trainer.tex`:** run `design` on the spec before `build`. `jms` writes the Z-spec and `jra` critiques it. Run `/z check` and `/z test` on the spec before the ruling, and again after the `revise` stage changes it.
+- **A recurring failure (audio dropouts, streak regressions, notification storms):** use `diagnose`. It finds and records the cause before the fix.
+
+`build` and `diagnose` need a ticket. `--worker` and `--evaluator` set the default pair; `--stage-worker` and `--stage-evaluator` override one stage. The review stage takes the default worker, so name a different handle. Add `--dry-run` to preview the contracts:
+
+```bash
+ethos pipeline start build \
+  --leader claude --worker csl --evaluator srn \
+  --stage-worker open=claude \
+  --stage-worker review=srn --stage-evaluator review=csl \
+  --stage-worker pr=claude --stage-worker land=claude \
+  --ticket PL-1234 --budget-minutes 60 \
+  --context "Read CLAUDE.md first" \
+  --var feature=streak-freeze --var target="KochTrainer/ KochTrainerTests/ CHANGELOG.md README.md"
+
+ethos pipeline start design \
+  --leader claude --worker jms --evaluator jra \
+  --stage-worker critique=jra --stage-evaluator critique=jms \
+  --stage-worker decide=claude --stage-worker land=claude \
+  --stage-worker tracker=claude \
+  --budget-minutes 60 --context "Read CLAUDE.md first" \
+  --var feature=streak-freeze --var target=docs/koch_trainer.tex
+```
+
+`build` has no separate test or document stage. The implementer writes the failing test first, and `target` names the test and documentation files too.
 
 ## Issue Tracking
 

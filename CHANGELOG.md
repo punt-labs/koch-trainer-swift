@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Agent instructions follow ethos 6.0.0: features use its `build` pipeline,
+  spec-covered state changes run `design` first, and recurring failures use
+  `diagnose`.
 - Agent edits now receive advisory Swift formatting/lint and shell feedback
   through configurable ethos checks, with staged Swift checks and a full
   quality gate at handoff.
