@@ -380,7 +380,7 @@ The full org roster is available via `ethos identity list`. `csl`/`srn` are the 
 Start each unit of work from a pipeline: the ethos `pipeline` MCP tool first, `ethos pipeline start` as the fallback.
 
 - **Features:** use `build` (open → implement → review → fix → demo → pr → land). When the design is undecided, run `design` first.
-- **State types covered by `docs/koch_trainer.tex`:** run `design` on the spec before `build`. `jms` writes the Z-spec and `jra` critiques it. Run `/z check` and `/z test` on the spec before the ruling.
+- **State types covered by `docs/koch_trainer.tex`:** run `design` on the spec before `build`. `jms` writes the Z-spec and `jra` critiques it. Run `/z check` and `/z test` on the spec before the ruling, and again after the `revise` stage changes it.
 - **A recurring failure (audio dropouts, streak regressions, notification storms):** use `diagnose`. It finds and records the cause before the fix.
 
 `build` and `diagnose` need a ticket. `--worker` and `--evaluator` set the default pair; `--stage-worker` and `--stage-evaluator` override one stage. The review stage takes the default worker, so name a different handle. Add `--dry-run` to preview the contracts:
@@ -393,7 +393,7 @@ ethos pipeline start build \
   --stage-worker pr=claude --stage-worker land=claude \
   --ticket PL-1234 --budget-minutes 60 \
   --context "Read CLAUDE.md first" \
-  --var feature=streak-freeze --var target="KochTrainer/ KochTrainerTests/"
+  --var feature=streak-freeze --var target="KochTrainer/ KochTrainerTests/ CHANGELOG.md README.md"
 
 ethos pipeline start design \
   --leader claude --worker jms --evaluator jra \
